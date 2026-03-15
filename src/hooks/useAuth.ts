@@ -16,9 +16,7 @@ export function useAuth() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Use a ref to track if initialization has ALREADY happened across re-renders
   // though for a singleton hook this is usually managed by the lifecycle
-  const initRef = useRef(false);
 
   const fetchProfile = async (userId: string) => {
     console.log(`useAuth: Fetching profile for ${userId}...`);
@@ -57,8 +55,6 @@ export function useAuth() {
   }, []);
 
   useEffect(() => {
-    if (initRef.current) return;
-    initRef.current = true;
 
     console.log('useAuth: Starting initialization...');
     
